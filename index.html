@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelloMarc! · Part 2 (Nivells 5 a 8: Verbs Bàsics)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Estètica de còmic amable, viva i amb contorns definits */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFFDF7;
+      background-image: radial-gradient(#CBD5E1 1.3px, transparent 1.3px);
+      background-size: 22px 22px;
+      color: #1E293B;
+    }
+
+    h1, h2, h3, h4, .comic-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Targetes estil còmic amb ombra sòlida */
+    .comic-card {
+      background: #FFFFFF;
+      border: 3px solid #1E293B;
+      border-radius: 1.25rem;
+      box-shadow: 5px 5px 0px #1E293B;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .comic-card-sm {
+      background: #FFFFFF;
+      border: 2.5px solid #1E293B;
+      border-radius: 1rem;
+      box-shadow: 3px 3px 0px #1E293B;
+    }
+
+    .comic-btn {
+      border: 2.5px solid #1E293B;
+      border-radius: 0.9rem;
+      box-shadow: 3px 3px 0px #1E293B;
+      font-weight: 700;
+      transition: all 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #1E293B;
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #1E293B;
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Bafarada de còmic */
+    .speech-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 2.5px solid #1E293B;
+      border-radius: 1rem;
+      padding: 0.65rem 0.9rem;
+      box-shadow: 2px 2px 0px #1E293B;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .mic-listening {
+      animation: pulseRing 1.3s infinite;
+      background-color: #EF4444 !important;
+      color: #FFFFFF !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-10">
+
+  <!-- CAPÇALERA PRINCIPAL AMB GAMIFICACIÓ -->
+  <header class="bg-orange-400 border-b-4 border-slate-900 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logotip Part 2 -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-11 h-11 bg-sky-400 border-3 border-slate-900 rounded-xl flex items-center justify-center shadow-[3px_3px_0px_#0f172a] text-2xl">
+          ⚡
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-none">HelloMarc!</h1>
+            <span class="bg-amber-200 text-slate-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full border-2 border-slate-900">PART 2 · VERBS</span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5">Nivells 5 a 8 · Accions i temps verbals bàsics</p>
+        </div>
+      </div>
+
+      <!-- Marcador global: Estrelles, Progrés i Rellotge -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-white border-2 border-slate-900 rounded-xl px-3 py-1.5 flex items-center gap-1.5 shadow-[2px_2px_0px_#0f172a]" title="Estrelles guanyades a la Part 2">
+          <span class="text-base sm:text-lg">⭐</span>
+          <span id="global-stars" class="font-extrabold text-sm sm:text-base text-slate-900">0</span>
+        </div>
+
+        <div class="bg-white border-2 border-slate-900 rounded-xl px-3 py-1.5 flex items-center gap-1.5 shadow-[2px_2px_0px_#0f172a]" title="Frases apreses">
+          <span class="text-base sm:text-lg">🏆</span>
+          <span id="global-mastered" class="font-extrabold text-sm sm:text-base text-slate-900">0/48</span>
+        </div>
+
+        <div class="bg-white border-2 border-slate-900 rounded-xl px-3 py-1.5 hidden sm:flex items-center gap-1.5 shadow-[2px_2px_0px_#0f172a]" title="Temps d'estudi en aquesta sessió">
+          <span class="text-base">⏱️</span>
+          <span id="study-timer" class="font-extrabold text-sm text-slate-900 font-mono">00:00</span>
+        </div>
+
+        <button id="btn-reset-all" class="comic-btn bg-rose-100 hover:bg-rose-200 text-rose-900 px-2.5 py-1.5 text-xs sm:text-sm" title="Reiniciar el progrés de la Part 2">
+          🔄 <span class="hidden md:inline">Reiniciar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main class="max-w-5xl w-full mx-auto px-3 sm:px-6 pt-5 flex-1 flex flex-col gap-5">
+
+    <!-- SELECTOR DELS 4 NOUS NIVELLS (NIVELLS 5, 6, 7 I 8) -->
+    <section aria-label="Selector de nivells de verbs">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5" id="levels-grid">
+        <!-- Generat via JS -->
+      </div>
+    </section>
+
+    <!-- TIRA DE CÒMIC DEL NIVELL ACTIU -->
+    <section id="comic-banner-section" class="comic-card p-3 sm:p-4 bg-gradient-to-r from-orange-50 via-white to-sky-50">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span id="level-badge" class="bg-slate-900 text-amber-300 comic-font text-xs sm:text-sm px-3 py-1 rounded-full font-bold">
+            NIVELL 5
+          </span>
+          <h2 id="level-title" class="text-lg sm:text-xl font-bold text-slate-900">
+            El verb TO BE (Ser i Estar)
+          </h2>
+        </div>
+        <button id="btn-toggle-comic" class="text-xs font-extrabold text-sky-800 hover:text-sky-950 bg-sky-100 border-2 border-slate-900 px-3 py-1 rounded-full">
+          Amagar còmic ▴
+        </button>
+      </div>
+
+      <!-- Vinyetes del còmic -->
+      <div id="comic-panels-wrapper" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <!-- Es renderitza el còmic SVG de 3 vinyetes -->
+      </div>
+    </section>
+
+    <!-- BARRA DE PESTANYES DEL NIVELL -->
+    <nav class="flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-2xl border-3 border-slate-900 shadow-[4px_4px_0px_#0f172a]">
+      <div class="flex flex-wrap gap-1.5 sm:gap-2 w-full sm:w-auto">
+        <button data-tab="practice" class="tab-btn comic-btn px-3 sm:px-4 py-2 text-xs sm:text-sm bg-amber-300 text-slate-900 flex-1 sm:flex-none">
+          🃏 Practicar
+        </button>
+        <button data-tab="review" class="tab-btn comic-btn px-3 sm:px-4 py-2 text-xs sm:text-sm bg-white text-slate-700 flex-1 sm:flex-none">
+          ⭐ Repàs (<span id="star-count-tab">0</span>)
+        </button>
+        <button data-tab="verbs" class="tab-btn comic-btn px-3 sm:px-4 py-2 text-xs sm:text-sm bg-white text-slate-700 flex-1 sm:flex-none">
+          🔤 Guia i Verbs
+        </button>
+        <button data-tab="list" class="tab-btn comic-btn px-3 sm:px-4 py-2 text-xs sm:text-sm bg-white text-slate-700 flex-1 sm:flex-none">
+          📋 Tota la llista
+        </button>
+        <button data-tab="exam" class="tab-btn comic-btn px-3 sm:px-4 py-2 text-xs sm:text-sm bg-emerald-300 text-slate-900 flex-1 sm:flex-none">
+          📝 Examen
+        </button>
+      </div>
+
+      <!-- Selector de direcció d'estudi -->
+      <div id="direction-controls" class="flex items-center gap-2 ml-auto">
+        <button id="btn-toggle-dir" class="comic-btn bg-indigo-100 hover:bg-indigo-200 text-indigo-950 px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1.5" title="Canviar l'idioma de la pregunta">
+          <span>🔄</span>
+          <span id="dir-label">Anglès → Català</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =====================================================================
+         VISTA 1 & 2: PRACTICAR I REPÀS (FLASHCARDS INTERACTIVES)
+         ===================================================================== -->
+    <section id="view-flashcards" class="animate-pop flex flex-col gap-4">
+      <div class="comic-card-sm p-3 sm:p-4 bg-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+          <span id="card-counter" class="font-extrabold text-sm bg-slate-900 text-white px-2.5 py-1 rounded-lg">1 / 12</span>
+          <div class="flex-1 h-4 bg-slate-200 rounded-full border-2 border-slate-900 overflow-hidden">
+            <div id="level-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="level-progress-text" class="text-xs font-extrabold text-slate-700">0%</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-autoplay" class="comic-btn bg-slate-100 text-slate-800 px-3 py-1.5 text-xs sm:text-sm flex items-center gap-1.5">
+            <span>🔁</span> Auto-veu: <strong id="autoplay-status">OFF</strong>
+          </button>
+        </div>
+      </div>
+
+      <!-- TARGETA CENTRAL DE FLASHCARD -->
+      <div id="flashcard-container" class="comic-card p-5 sm:p-8 bg-white relative flex flex-col items-center text-center min-h-[345px] justify-between">
+        <div class="w-full flex items-center justify-between gap-2">
+          <span id="card-mastered-badge" class="invisible bg-emerald-100 text-emerald-900 border-2 border-emerald-700 text-xs font-extrabold px-3 py-1 rounded-full">
+            ✅ Ja la saps!
+          </span>
+          <span id="card-topic-tag" class="bg-orange-100 text-orange-950 border-2 border-slate-900 text-xs font-extrabold px-3 py-1 rounded-full">
+            Verb To Be
+          </span>
+          <button id="btn-star-card" class="comic-btn bg-amber-50 hover:bg-amber-100 w-10 h-10 flex items-center justify-center text-xl" title="Guardar a Repàs ★">
+            ☆
+          </button>
+        </div>
+
+        <!-- Cos de la pregunta -->
+        <div class="my-5 w-full max-w-2xl">
+          <p id="card-prompt-lang" class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">
+            🇬🇧 Anglès · Què significa en català?
+          </p>
+          <h3 id="card-question-text" class="text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+            I am a student and she is a teacher.
+          </h3>
+
+          <p id="card-phonetic" class="mt-2 inline-block bg-amber-100 text-amber-950 font-semibold text-xs sm:text-sm px-3 py-1 rounded-lg border border-amber-300">
+            🗣️ Pronúncia aprox.: /Ai am a stiúdent and xi is a tícher/
+          </p>
+        </div>
+
+        <!-- Botons d'àudio i micròfon -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-4">
+          <button id="btn-speak-normal" class="comic-btn bg-sky-300 hover:bg-sky-400 text-slate-900 px-4 py-2.5 text-sm sm:text-base flex items-center gap-2">
+            <span class="text-lg">🔊</span> Escoltar
+          </button>
+          <button id="btn-speak-slow" class="comic-btn bg-teal-200 hover:bg-teal-300 text-slate-900 px-3.5 py-2.5 text-sm sm:text-base flex items-center gap-2" title="Escoltar a poc a poc">
+            <span class="text-lg">🐢</span> Lent
+          </button>
+          <button id="btn-mic" class="comic-btn bg-rose-200 hover:bg-rose-300 text-slate-900 px-4 py-2.5 text-sm sm:text-base flex items-center gap-2" title="Prova la teva pronunciació en anglès">
+            <span class="text-lg">🎤</span> Pronunciar
+          </button>
+        </div>
+
+        <!-- Resultat del reconeixement de veu -->
+        <div id="speech-feedback-box" class="hidden w-full max-w-xl mb-4 p-3 rounded-xl border-2 border-slate-900 bg-slate-50 text-sm"></div>
+
+        <!-- Resposta revelada + Nota gramatical en català -->
+        <div id="card-answer-box" class="hidden w-full max-w-2xl bg-amber-50 border-2.5 border-slate-900 rounded-2xl p-4 text-left animate-pop">
+          <div>
+            <span class="text-xs font-extrabold uppercase text-amber-800">Traducció / Resposta:</span>
+            <p id="card-answer-text" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+              Jo sóc estudiant i ella és professora.
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t-2 border-dashed border-amber-300 flex items-start gap-2">
+            <span class="text-lg">💡</span>
+            <p id="card-note-text" class="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed">
+              Anotació en català...
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTONS DE CONTROL INFERIORS -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <button id="btn-reveal" class="comic-btn bg-amber-300 hover:bg-amber-400 text-slate-900 py-3.5 px-3 text-sm sm:text-lg flex items-center justify-center gap-2">
+          <span>👁️</span> <span>Veure</span>
+        </button>
+        <button id="btn-mastered" class="comic-btn bg-emerald-400 hover:bg-emerald-500 text-slate-900 py-3.5 px-3 text-sm sm:text-lg flex items-center justify-center gap-2">
+          <span>✅</span> <span>Ja la sé</span>
+        </button>
+        <button id="btn-next" class="comic-btn bg-white hover:bg-slate-100 text-slate-900 py-3.5 px-3 text-sm sm:text-lg flex items-center justify-center gap-2">
+          <span>➡️</span> <span>Següent</span>
+        </button>
+      </div>
+
+      <!-- Estat buit si no hi ha frases a Repàs ★ -->
+      <div id="empty-review-state" class="hidden comic-card p-8 text-center bg-white">
+        <div class="text-5xl mb-3">⭐</div>
+        <h3 class="text-xl font-bold text-slate-900">Encara no tens frases a Repàs!</h3>
+        <p class="text-slate-600 font-semibold mt-1 max-w-md mx-auto">
+          Prem l'estrella <strong>☆</strong> de dalt a la dreta en qualsevol targeta per guardar-la aquí i repassar-la més tard.
+        </p>
+        <button id="btn-back-to-practice" class="comic-btn bg-amber-300 px-5 py-2.5 mt-4 text-sm">
+          Tornar a Practicar
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISTA 3: GUIA DE VERBS I ANOTACIONS PERSONALS (EN CATALÀ)
+         ===================================================================== -->
+    <section id="view-verbs" class="hidden animate-pop flex flex-col gap-4">
+      <!-- Taula visual de verbs del nivell -->
+      <div class="comic-card p-5 sm:p-6 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 id="verbs-guide-title" class="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <span>🔤</span> Taula de Verbs d'aquest nivell
+          </h3>
+          <span class="text-xs font-extrabold bg-amber-200 border-2 border-slate-900 px-3 py-1 rounded-full">
+            Fes clic a 🔊 per escoltar cada verb
+          </span>
+        </div>
+        <p id="verbs-guide-intro" class="text-xs sm:text-sm font-semibold text-slate-600 mb-4">
+          Explicació clara en català...
+        </p>
+
+        <div id="verbs-table-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
+          <!-- Fitxes de verbs clicables amb àudio -->
+        </div>
+
+        <h4 class="text-lg font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+          <span>🧠</span> Regles d'or per recordar-ho fàcilment
+        </h4>
+        <div id="grammar-tips-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Trucs gramaticals en català -->
+        </div>
+      </div>
+
+      <!-- Quadern d'anotacions personals -->
+      <div class="comic-card p-5 sm:p-6 bg-amber-50">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span>📓</span> Les meves anotacions d'aquest nivell
+          </h3>
+          <span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-400">
+            ✔ Guardat automàticament
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-slate-600 mb-3">
+          Apunta aquí els verbs nous, exemples propis o trucs de pronunciació. Es guarden al teu navegador.
+        </p>
+        <textarea id="unit-notes-textarea" rows="4" class="w-full p-3.5 rounded-xl border-2.5 border-slate-900 bg-white font-semibold text-slate-800 focus:outline-none focus:ring-4 focus:ring-orange-300" placeholder="Escriu aquí les teves notes sobre els verbs d'aquest nivell..."></textarea>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISTA 4: TOTA LA LLISTA DEL NIVELL
+         ===================================================================== -->
+    <section id="view-list" class="hidden animate-pop">
+      <div class="comic-card p-4 sm:p-6 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b-2 border-slate-200">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">📋 Totes les frases d'aquest nivell</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600">Escolta la pronunciació a velocitat normal (🔊) o lenta (🐢) i marca ⭐ les teves favorites.</p>
+          </div>
+          <span id="list-count-badge" class="bg-sky-100 border-2 border-slate-900 px-3 py-1 rounded-full text-xs font-extrabold">
+            12 frases
+          </span>
+        </div>
+
+        <div id="phrases-list-container" class="flex flex-col gap-3">
+          <!-- Llista dinàmica de frases -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISTA 5: EXAMEN INTERACTIU DEL NIVELL
+         ===================================================================== -->
+    <section id="view-exam" class="hidden animate-pop">
+      <div class="comic-card p-5 sm:p-7 bg-white">
+        <div id="exam-header" class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-slate-200">
+          <div>
+            <span class="bg-emerald-200 border-2 border-slate-900 text-xs font-extrabold px-2.5 py-0.5 rounded-full">EXAMEN DE VERBS</span>
+            <h3 id="exam-title" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Examen del Nivell 5</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600">Aconsegueix almenys 5 de 7 encerts (70%) per superar el nivell i guanyar +20 ⭐!</p>
+          </div>
+          <div>
+            <span id="exam-progress-pill" class="bg-slate-900 text-white font-extrabold text-sm px-3.5 py-1.5 rounded-xl">
+              Pregunta 1 / 7
+            </span>
+          </div>
+        </div>
+
+        <div id="exam-question-area" class="max-w-2xl mx-auto"></div>
+        <div id="exam-result-area" class="hidden max-w-xl mx-auto text-center py-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE CONFIRMACIÓ -->
+  <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="comic-card bg-white p-6 max-w-sm w-full text-center animate-pop">
+      <div class="text-4xl mb-2">⚠️</div>
+      <h3 class="text-xl font-bold text-slate-900">Reiniciar el progrés de la Part 2?</h3>
+      <p class="text-sm font-semibold text-slate-600 mt-2">
+        S'esborraran les estrelles, frases apreses, medalles i anotacions dels Nivells 5 a 8.
+      </p>
+      <div class="flex gap-3 mt-5">
+        <button id="btn-cancel-reset" class="comic-btn bg-slate-100 flex-1 py-2.5 text-sm">Cancel·lar</button>
+        <button id="btn-confirm-reset" class="comic-btn bg-rose-400 text-slate-900 flex-1 py-2.5 text-sm">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FLOTANT -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-40 hidden comic-card-sm bg-slate-900 text-white px-4 py-2.5 text-sm font-bold flex items-center gap-2">
+    <span id="toast-icon">🎉</span>
+    <span id="toast-text">Molt bé!</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DADES DE LA PART 2 (NIVELLS 5, 6, 7 I 8 - VERBS BÀSICS EN ANGLÈS)
+     * Totes les explicacions, taules i anotacions estan en català.
+     * =========================================================================
+     */
+    const COURSE_PART2_DATA = [
+      {
+        id: 5,
+        shortTitle: "Nivell 5",
+        name: "El verb TO BE",
+        fullTitle: "El verb TO BE (Ser i Estar) i pronoms personals",
+        color: "bg-sky-300",
+        icon: "🧩",
+        comicPanels: [
+          {
+            caption: "1. Presentant l'equip",
+            speaker: "Marc",
+            en: "I am Marc and she is Emma. We are friends!",
+            ca: "Jo sóc en Marc i ella és l'Emma. Som amics!",
+            svgType: "team_intro"
+          },
+          {
+            caption: "2. Professions i orígens",
+            speaker: "Emma",
+            en: "He is a designer and I am a nurse. Are you tired?",
+            ca: "Ell és dissenyador i jo sóc infermera. Estàs cansat?",
+            svgType: "emma_doctor"
+          },
+          {
+            caption: "3. Estat d'ànim",
+            speaker: "Marc",
+            en: "No, I am not tired! I am very happy today!",
+            ca: "No, no estic cansat! Estic molt content avui!",
+            svgType: "marc_energetic"
+          }
+        ],
+        verbsIntro: "El verb 'TO BE' significa alhora SER i ESTAR. És el verb més important de l'anglès i té tres formes en present: AM, IS i ARE.",
+        verbTable: [
+          { en: "I am (I'm)", ca: "Jo sóc / estic", example: "I am ready. (Estic a punt.)" },
+          { en: "You are (You're)", ca: "Tu ets / estàs", example: "You are very kind. (Ets molt amable.)" },
+          { en: "He is (He's)", ca: "Ell és / està", example: "He is at home. (Ell és a casa.)" },
+          { en: "She is (She's)", ca: "Ella és / està", example: "She is a doctor. (Ella és metgessa.)" },
+          { en: "It is (It's)", ca: "Això és / està (coses/temps)", example: "It is cold today. (Avui fa fred.)" },
+          { en: "We / They are", ca: "Nosaltres som / Ells són", example: "They are happy. (Ells estan contents.)" }
+        ],
+        grammarTips: [
+          {
+            title: "1. Per fer preguntes, gira l'ordre!",
+            text: "Afirmació: 'You are happy' (Estàs content) → Pregunta: 'Are you happy?' (Estàs content?). Només cal posar AM / IS / ARE al davant!"
+          },
+          {
+            title: "2. Negació amb 'NOT'",
+            text: "Afegeix 'not' just després del verb: 'I am not' (No sóc/estic), 'She is not / isn't' (Ella no és/està), 'We are not / aren't' (No som/estem)."
+          },
+          {
+            title: "3. Professions sempre amb 'a / an'",
+            text: "En català diem 'Sóc professor', però en anglès cal posar l'article 'a' (o 'an' davant vocal): 'I am a teacher', 'She is an engineer'."
+          },
+          {
+            title: "4. Edat, gana i fred van amb TO BE",
+            text: "Recorda: en anglès 'ets' 30 anys ('I am 30'), 'ets' afamat ('I am hungry') i 'ets' fredolic ('I am cold'). Mai amb 'have'!"
+          }
+        ],
+        phrases: [
+          { id: "5_1", topic: "To Be · Jo", en: "I am a student and I am ready.", phonetic: "/Ai am a stiúdent and ai am redi/", ca: "Sóc estudiant i estic a punt.", note: "'I am' serveix tant per a professió ('sóc') com per a estat ('estic')." },
+          { id: "5_2", topic: "To Be · Tu", en: "You are very kind!", phonetic: "/Iu ar veri kaind!/", ca: "Ets molt amable!", note: "'You' serveix tant per a 'tu' (singular) com per a 'vosaltres' (plural)." },
+          { id: "5_3", topic: "To Be · Ell", en: "He is at work right now.", phonetic: "/Hi is at uerk rait nau/", ca: "Ell és a la feina ara mateix.", note: "Per a ubicacions ('a casa', 'a la feina') fem servir 'at home', 'at work'." },
+          { id: "5_4", topic: "To Be · Ella", en: "She is a great doctor.", phonetic: "/Xi is a greit dóctor/", ca: "Ella és una gran metgessa.", note: "Observa l'ús obligatori de 'a' davant de la professió ('a doctor')." },
+          { id: "5_5", topic: "To Be · Coses", en: "It is very sunny today.", phonetic: "/It is veri sani tudéi/", ca: "Avui fa molt de sol.", note: "'It' és el pronom neutre per a objectes, animals o el temps meteorològic." },
+          { id: "5_6", topic: "To Be · Nosaltres", en: "We are from Barcelona.", phonetic: "/Ui ar from Barcelona/", ca: "Som de Barcelona.", note: "'We' = nosaltres. Sempre va acompanyat de 'are'." },
+          { id: "5_7", topic: "To Be · Ells", en: "They are my best friends.", phonetic: "/Dei ar mai best frends/", ca: "Ells/elles són els meus millors amics.", note: "'They' serveix tant per al masculí (ells) com per al femení (elles)." },
+          { id: "5_8", topic: "Negació", en: "I am not tired at all.", phonetic: "/Ai am not táierd at ol/", ca: "No estic gens cansat/da.", note: "'Not at all' al final de la frase significa 'en absolut / gens'." },
+          { id: "5_9", topic: "Negació 3a pers.", en: "She is not here today.", phonetic: "/Xi is not híer tudéi/", ca: "Ella no és aquí avui.", note: "Pots contreure 'is not' en 'isn't': 'She isn't here today'." },
+          { id: "5_10", topic: "Pregunta", en: "Are you hungry?", phonetic: "/Ar iu hangri?/", ca: "Tens gana?", note: "Literalment: 'Estàs afamat?'. Resposta curta: 'Yes, I am' o 'No, I'm not'." },
+          { id: "5_11", topic: "Pregunta 3a pers.", en: "Is he your brother?", phonetic: "/Is hi ior brader?/", ca: "És ell el teu germà?", note: "Invertim 'He is' → 'Is he...?' per fer la pregunta." },
+          { id: "5_12", topic: "Estat físic", en: "We are cold, let's go inside.", phonetic: "/Ui ar cold, lets gou insáid/", ca: "Tenim fred, entrem a dins.", note: "'Let's' significa 'anem a / fem...' i s'usa per proposar plans." }
+        ],
+        exam: [
+          {
+            type: "choice",
+            prompt: "Quina forma del verb TO BE va amb 'She' (ella)?",
+            options: ["She is", "She am", "She are", "She be"],
+            correct: 0,
+            explanation: "Amb la tercera persona del singular (he, she, it) sempre fem servir 'is'."
+          },
+          {
+            type: "audio",
+            prompt: "Escolta l'àudio i tria la traducció correcta:",
+            audioText: "Are you hungry?",
+            options: ["Tens gana?", "Estàs cansat?", "On vius?", "Com et dius?"],
+            correct: 0,
+            explanation: "'Are you hungry?' significa 'Tens gana?'."
+          },
+          {
+            type: "choice",
+            prompt: "Com diries 'Ella és metgessa' en anglès?",
+            options: ["She is a doctor.", "She is doctor.", "She are a doctor.", "She am doctor."],
+            correct: 0,
+            explanation: "Les professions en singular sempre porten l'article 'a' o 'an' al davant."
+          },
+          {
+            type: "order",
+            prompt: "Ordena les paraules per dir: 'Ells són els meus millors amics'",
+            words: ["my", "They", "friends.", "are", "best"],
+            answer: "They are my best friends.",
+            explanation: "Subjecte (They) + verb (are) + possessiu (my) + adjectiu (best) + nom (friends)."
+          },
+          {
+            type: "choice",
+            prompt: "Com es transforma 'He is at home' en pregunta?",
+            options: ["Is he at home?", "He is at home?", "Are he at home?", "Am he at home?"],
+            correct: 0,
+            explanation: "Per preguntar amb TO BE, posem 'Is' al principi de la frase."
+          },
+          {
+            type: "audio",
+            prompt: "Escolta la frase i selecciona què diu:",
+            audioText: "I am not tired at all.",
+            options: ["No estic gens cansat.", "Estic molt cansat.", "No tinc gana.", "No sóc de Londres."],
+            correct: 0,
+            explanation: "'I am not tired' = No estic cansat; 'at all' = gens / en absolut."
+          },
+          {
+            type: "choice",
+            prompt: "Quin pronom fem servir per parlar del temps meteorològic ('Fa sol')?",
+            options: ["It is sunny.", "He is sunny.", "They are sunny.", "I am sunny."],
+            correct: 0,
+            explanation: "Fem servir 'It' com a subjecte impersonal per al temps."
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "Nivell 6",
+        name: "Present Simple",
+        fullTitle: "Present Simple: Verbs d'acció i hàbits quotidians",
+        color: "bg-amber-300",
+        icon: "🏃",
+        comicPanels: [
+          {
+            caption: "1. Parlant de rutines",
+            speaker: "Marc",
+            en: "I work in an office and I study English every night!",
+            ca: "Treballo en una oficina i estudio anglès cada nit!",
+            svgType: "marc_study"
+          },
+          {
+            caption: "2. La regla de la -S (He / She)",
+            speaker: "Emma",
+            en: "My sister lives in Paris. She speaks three languages!",
+            ca: "La meva germana viu a París. Ella parla tres idiomes!",
+            svgType: "emma_paris"
+          },
+          {
+            caption: "3. Preguntes amb DO",
+            speaker: "Marc",
+            en: "Do you like tea or coffee in the morning?",
+            ca: "T'agrada el te o el cafè al matí?",
+            svgType: "both_tea"
+          }
+        ],
+        verbsIntro: "El Present Simple s'usa per a hàbits, rutines i gustos. El verb és igual per a gairebé totes les persones, EXCEPTE amb HE / SHE / IT, on hi afegim una -S!",
+        verbTable: [
+          { en: "Work / Works", ca: "Treballar", example: "I work here. / He works here." },
+          { en: "Live / Lives", ca: "Viure", example: "We live in Girona. / She lives in London." },
+          { en: "Like / Likes", ca: "Agradar", example: "I like music. / Marc likes pizza." },
+          { en: "Eat / Eats", ca: "Menjar", example: "They eat fruit. / The cat eats fish." },
+          { en: "Drink / Drinks", ca: "Beure", example: "I drink water. / She drinks tea." },
+          { en: "Go / Goes", ca: "Anar", example: "We go to school. / He goes to work." }
+        ],
+        grammarTips: [
+          {
+            title: "1. La famosa -S de tercera persona (He / She / It)",
+            text: "Quan el subjecte és ell, ella o una cosa, el verb afegeix -S (o -ES): 'I play' → 'She plays'; 'I go' → 'He goes'. No l'oblidis!"
+          },
+          {
+            title: "2. Preguntes amb 'DO' i 'DOES'",
+            text: "Per preguntar amb verbs d'acció necessitem l'auxiliar DO al davant: 'Do you live here?' (Vius aquí?). Amb he/she fem servir DOES: 'Does she work?'."
+          },
+          {
+            title: "3. Negacions amb 'DON'T' i 'DOESN'T'",
+            text: "Per negar posem 'don't' (do not) davant del verb: 'I don't eat meat' (No menjo carn). Amb he/she: 'He doesn't drink coffee' (sense -s al verb!)."
+          },
+          {
+            title: "4. Expressar gustos: 'I like...'",
+            text: "En anglès jo sóc el subjecte: 'I like coffee' (M'agrada el cafè). Si és un verb, posem -ing: 'I like reading' (M'agrada llegir)."
+          }
+        ],
+        phrases: [
+          { id: "6_1", topic: "Treballar", en: "I work from Monday to Friday.", phonetic: "/Ai uerk from Mandei tu Fráidei/", ca: "Treballo de dilluns a divendres.", note: "Els dies de la setmana ('Monday', 'Friday') s'escriuen sempre en majúscula." },
+          { id: "6_2", topic: "3a persona -S", en: "She lives near the beach.", phonetic: "/Xi livs níer de bich/", ca: "Ella viu a prop de la platja.", note: "Com que el subjecte és 'She', afegim una -s a 'live' → 'lives'." },
+          { id: "6_3", topic: "Gustos", en: "I like learning English with comics.", phonetic: "/Ai laik lerning Ínglix uiz cómics/", ca: "M'agrada aprendre anglès amb còmics.", note: "Després de 'like', el verb següent porta '-ing' ('learning')." },
+          { id: "6_4", topic: "Menjar", en: "We eat breakfast at eight o'clock.", phonetic: "/Ui it brékfast at eit o'cloc/", ca: "Esmorzem a les vuit en punt.", note: "'Eat breakfast' = esmorzar; 'have lunch' = dinar; 'have dinner' = sopar." },
+          { id: "6_5", topic: "Beure", en: "He drinks two liters of water every day.", phonetic: "/Hi drinks tu líters of uoter evri dei/", ca: "Ell beu dos litres d'aigua cada dia.", note: "Fixa't en la -s de 'drinks' perquè parlem d'ell ('He')." },
+          { id: "6_6", topic: "Anar (irregular)", en: "Marc goes to the gym on Tuesdays.", phonetic: "/Marc gous tu de dxim on Tiúsdeis/", ca: "En Marc va al gimnàs els dimarts.", note: "'Go' amb tercera persona afegeix '-es' → 'goes' (/gous/)." },
+          { id: "6_7", topic: "Estudiar", en: "They study together at the library.", phonetic: "/Dei stadi tugueder at de láibrari/", ca: "Ells estudien junts a la biblioteca.", note: "ATENCIÓ! 'Library' és biblioteca (llibreria és 'bookshop')." },
+          { id: "6_8", topic: "Negació (Don't)", en: "I do not drink coffee at night.", phonetic: "/Ai du not drink cofi at nait/", ca: "No bec cafè a la nit.", note: "'Do not' es pronuncia habitualment contret: 'don't' (/dont/)." },
+          { id: "6_9", topic: "Negació (Doesn't)", en: "She does not eat meat.", phonetic: "/Xi das not it mit/", ca: "Ella no menja carn.", note: "Quan fem servir 'does not / doesn't', el verb 'eat' ja NO porta -s!" },
+          { id: "6_10", topic: "Pregunta (Do)", en: "Do you live in a big city?", phonetic: "/Du iu liv in a big siti?/", ca: "Vius en una ciutat gran?", note: "'Do' al principi de la frase no es tradueix: només indica que és una pregunta." },
+          { id: "6_11", topic: "Pregunta (Does)", en: "Does he speak Catalan?", phonetic: "/Das hi spik Catalan?/", ca: "Ell parla català?", note: "Amb 'he/she/it' la pregunta comença amb 'Does' i el verb va sense -s." },
+          { id: "6_12", topic: "Voler", en: "I want to travel around the world.", phonetic: "/Ai uont tu travel aráund de uerld/", ca: "Vull viatjar arreu del món.", note: "'Want to' + verb significa 'voler fer alguna cosa'." }
+        ],
+        exam: [
+          {
+            type: "choice",
+            prompt: "Tria la frase correcta en tercera persona: 'Ella viu a Londres'",
+            options: ["She lives in London.", "She live in London.", "She living in London.", "She is live in London."],
+            correct: 0,
+            explanation: "En Present Simple, amb 'She' cal afegir la -s al verb: 'lives'."
+          },
+          {
+            type: "audio",
+            prompt: "Escolta la pregunta i tria què significa:",
+            audioText: "Do you live in a big city?",
+            options: ["Vius en una ciutat gran?", "Treballes en una oficina?", "Parles català?", "T'agrada el cafè?"],
+            correct: 0,
+            explanation: "'Do you live...' = Vius...; 'in a big city' = en una ciutat gran."
+          },
+          {
+            type: "choice",
+            prompt: "Completa la negació: 'He ___ eat meat.' (Ell no menja carn)",
+            options: ["doesn't", "don't", "isn't", "aren't"],
+            correct: 0,
+            explanation: "Amb 'he/she/it' fem servir l'auxiliar negatiu 'doesn't' (does not)."
+          },
+          {
+            type: "order",
+            prompt: "Ordena les paraules per dir: 'Treballo de dilluns a divendres'",
+            words: ["Monday", "work", "to", "I", "Friday.", "from"],
+            answer: "I work from Monday to Friday.",
+            explanation: "Subjecte (I) + verb (work) + 'from Monday to Friday'."
+          },
+          {
+            type: "choice",
+            prompt: "Com es forma la tercera persona del verb 'go' (anar)?",
+            options: ["He goes", "He gos", "He go", "He going"],
+            correct: 0,
+            explanation: "Els verbs acabats en -o afegeixen '-es': 'go' → 'goes'."
+          },
+          {
+            type: "audio",
+            prompt: "Escolta atentament i selecciona la frase que sents:",
+            audioText: "I do not drink coffee at night.",
+            options: ["I do not drink coffee at night.", "She does not eat meat.", "We eat breakfast at eight.", "Marc goes to the gym."],
+            correct: 0,
+            explanation: "'I do not drink coffee at night' = No bec cafè a la nit."
+          },
+          {
+            type: "choice",
+            prompt: "Com preguntaries 'Ell parla català?'",
+            options: ["Does he speak Catalan?", "Do he speaks Catalan?", "Is he speak Catalan?", "Speak he Catalan?"],
+            correct: 0,
+            explanation: "Pregunta amb 'he': comencem per 'Does' + subjecte + verb en forma base ('speak')."
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "Nivell 7",
+        name: "Can i Would like",
+        fullTitle: "Verbs modals CAN / WOULD LIKE i verbs de compra",
+        color: "bg-emerald-300",
+        icon: "🛍️",
+        comicPanels: [
+          {
+            caption: "1. Habilitats amb CAN",
+            speaker: "Emma",
+            en: "Can you swim and ride a bike, Marc?",
+            ca: "Saps nedar i anar en bicicleta, Marc?",
+            svgType: "emma_bike"
+          },
+          {
+            caption: "2. Resposta amb CAN / CAN'T",
+            speaker: "Marc",
+            en: "I can ride a bike, but I cannot swim very well!",
+            ca: "Sé anar en bici, però no sé nedar gaire bé!",
+            svgType: "marc_swim"
+          },
+          {
+            caption: "3. Comprant bitllets amb educació",
+            speaker: "Marc",
+            en: "I would like to buy two tickets, please!",
+            ca: "Voldria comprar dos bitllets, si us plau!",
+            svgType: "both_tickets"
+          }
+        ],
+        verbsIntro: "CAN (poder / saber fer) i WOULD LIKE (voldria) són verbs modals: no canvien mai de forma (no porten -s) i van seguits directament d'un altre verb d'acció!",
+        verbTable: [
+          { en: "Can / Cannot (Can't)", ca: "Poder / Saber fer", example: "I can swim. / She can't drive." },
+          { en: "Would like ('d like)", ca: "Voldria (demanar educat)", example: "I would like a tea, please." },
+          { en: "Buy", ca: "Comprar", example: "I want to buy a jacket." },
+          { en: "Pay", ca: "Pagar", example: "Can I pay by card?" },
+          { en: "Take", ca: "Agafar / Portar", example: "Let's take the bus!" },
+          { en: "Need", ca: "Necessitar", example: "We need some help." }
+        ],
+        grammarTips: [
+          {
+            title: "1. CAN serveix per a 'poder' i 'saber fer'",
+            text: "Quan parles d'una habilitat apresa (nedar, cuinar, parlar anglès), en anglès fas servir CAN: 'I can cook' (Sé cuinar), 'I can speak English' (Sé parlar anglès)."
+          },
+          {
+            title: "2. Mai posis -S ni 'to' després de CAN",
+            text: "Correcte: 'She can swim' (mai 'She cans swim' ni 'She can to swim'). El verb que ve després va sempre en forma base."
+          },
+          {
+            title: "3. 'Would you like...?' per oferir coses",
+            text: "Si convides algú o li ofereixes alguna cosa: 'Would you like some water?' (Voldries una mica d'aigua?) o 'Would you like to come?' (T'agradaria venir?)."
+          },
+          {
+            title: "4. 'Can I...?' per demanar permís o al taulell",
+            text: "A botigues, bars o recepcions: 'Can I pay here?' (Puc pagar aquí?), 'Can I take this?' (Puc agafar això?)."
+          }
+        ],
+        phrases: [
+          { id: "7_1", topic: "Habilitat (Can)", en: "I can speak a little English.", phonetic: "/Ai can spik a litel Ínglix/", ca: "Sé parlar una mica d'anglès.", note: "'A little' = una mica. Molt útil per presentar el teu nivell actual!" },
+          { id: "7_2", topic: "No saber (Can't)", en: "I cannot drive a car yet.", phonetic: "/Ai cannot draiv a car iet/", ca: "Encara no sé conduir un cotxe.", note: "'Cannot' es contreu sovint en 'can't' (/cant/). 'Yet' al final vol dir 'encara'." },
+          { id: "7_3", topic: "Pregunta habilitat", en: "Can you cook traditional food?", phonetic: "/Can iu cuc tradíxonal fud?/", ca: "Saps cuinar menjar tradicional?", note: "Per preguntar amb CAN només cal posar 'Can' al principi de la frase." },
+          { id: "7_4", topic: "Demanar permís", en: "Can I open the window, please?", phonetic: "/Can ai óupen de uíndou, plis?/", ca: "Puc obrir la finestra, si us plau?", note: "'Open' = obrir; 'close' = tancar." },
+          { id: "7_5", topic: "Comprar (Buy)", en: "I would like to buy this T-shirt.", phonetic: "/Ai wud laik tu bai dis tí-xert/", ca: "Voldria comprar aquesta samarreta.", note: "Després de 'would like' posem 'to' + verb ('to buy')." },
+          { id: "7_6", topic: "Oferir (Would like)", en: "Would you like something to drink?", phonetic: "/Wud iu laik samzing tu drink?/", ca: "Voldries alguna cosa per beure?", note: "'Something' = alguna cosa (en frases afirmatives i oferiments)." },
+          { id: "7_7", topic: "Transport (Take)", en: "We can take the underground.", phonetic: "/Ui can teik de andergraund/", ca: "Podem agafar el metro.", note: "A Londres el metro s'anomena 'the underground' o 'the tube'." },
+          { id: "7_8", topic: "Caminar (Walk)", en: "Let's walk to the museum!", phonetic: "/Lets uok tu de miusíum!/", ca: "Anem caminant fins al museu!", note: "La 'L' de 'walk' és totalment muda: es pronuncia /uok/." },
+          { id: "7_9", topic: "Pagar (Pay)", en: "Where can I pay for these books?", phonetic: "/Uer can ai pei for dis buks?/", ca: "On puc pagar aquests llibres?", note: "'These' = aquests/aquestes (plural de 'this')." },
+          { id: "7_10", topic: "Necessitar (Need)", en: "I need to find a pharmacy.", phonetic: "/Ai nid tu faind a fármasi/", ca: "Necessito trobar una farmàcia.", note: "'Find' = trobar. Després de 'need' fem servir 'to' + verb." },
+          { id: "7_11", topic: "Ajuda", en: "Can you repeat that, please?", phonetic: "/Can iu ripít dat, plis?/", ca: "Pots repetir això, si us plau?", note: "Molt pràctica quan algú parla massa ràpid." },
+          { id: "7_12", topic: "Acceptar", en: "Yes, I would love to!", phonetic: "/Ies, ai wud lav tu!/", ca: "Sí, m'encantaria!", note: "Resposta entusiasta quan et conviden a fer alguna cosa." }
+        ],
+        exam: [
+          {
+            type: "choice",
+            prompt: "Com diries 'Ella sap nedar molt bé' en anglès?",
+            options: ["She can swim very well.", "She cans swim very well.", "She can to swim very well.", "She is can swim."],
+            correct: 0,
+            explanation: "CAN és un verb modal: no porta mai -s ni 'to' al darrere."
+          },
+          {
+            type: "audio",
+            prompt: "Escolta l'oferiment i tria el significat correcte:",
+            audioText: "Would you like something to drink?",
+            options: ["Voldries alguna cosa per beure?", "On puc pagar?", "Saps cuinar?", "Podem agafar el metro?"],
+            correct: 0,
+            explanation: "'Would you like...?' és la fórmula educada per oferir alguna cosa."
+          },
+          {
+            type: "choice",
+            prompt: "Com es pronuncia i s'escriu 'Anem caminant al museu'?",
+            options: ["Let's walk to the museum.", "Let's buy to the museum.", "Let's pay the museum.", "Let's swim the museum."],
+            correct: 0,
+            explanation: "'Walk' significa caminar."
+          },
+          {
+            type: "order",
+            prompt: "Ordena les paraules per dir: 'Voldria comprar dos bitllets'",
+            words: ["to", "two", "would", "buy", "I", "tickets.", "like"],
+            answer: "I would like to buy two tickets.",
+            explanation: "Estructura: 'I would like' + 'to buy' + 'two tickets'."
+          },
+          {
+            type: "choice",
+            prompt: "Què vol dir 'I can speak a little English'?",
+            options: ["Sé parlar una mica d'anglès.", "No parlo gens d'anglès.", "Vull estudiar anglès.", "Parlo anglès perfecte."],
+            correct: 0,
+            explanation: "'A little' significa 'una mica'."
+          },
+          {
+            type: "audio",
+            prompt: "Escolta la pregunta i selecciona la resposta correcta:",
+            audioText: "Can I open the window, please?",
+            options: ["Puc obrir la finestra, si us plau?", "Puc tancar la porta?", "On és la finestra?", "Voldria comprar una finestra."],
+            correct: 0,
+            explanation: "'Open' = obrir; 'window' = finestra."
+          },
+          {
+            type: "choice",
+            prompt: "Quin verb significa 'agafar' (un autobús, un tren, un taxi)?",
+            options: ["Take", "Cook", "Swim", "Read"],
+            correct: 0,
+            explanation: "En anglès fem servir 'take' per als transports ('take the bus / train')."
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: "Nivell 8",
+        name: "Passat Simple",
+        fullTitle: "Introducció al Passat Simple: Explicar què vas fer ahir",
+        color: "bg-violet-300",
+        icon: "⏳",
+        comicPanels: [
+          {
+            caption: "1. Dilluns al matí a la feina",
+            speaker: "Emma",
+            en: "Hi Marc! How was your weekend?",
+            ca: "Hola Marc! Com va anar el teu cap de setmana?",
+            svgType: "emma_ask_weekend"
+          },
+          {
+            caption: "2. Explicant el passat",
+            speaker: "Marc",
+            en: "It was fantastic! I went to the mountains and saw a castle!",
+            ca: "Va ser fantàstic! Vaig anar a la muntanya i vaig veure un castell!",
+            svgType: "marc_castle"
+          },
+          {
+            caption: "3. Experiència rodona",
+            speaker: "Emma",
+            en: "Wow! I stayed at home and watched a great movie!",
+            ca: "Uau! Jo em vaig quedar a casa i vaig mirar una gran pel·lícula!",
+            svgType: "both_weekend"
+          }
+        ],
+        verbsIntro: "Per parlar d'ahir ('yesterday') o de la setmana passada ('last week'), els verbs regulars afegeixen -ED, mentre que alguns verbs molt comuns tenen una forma irregular pròpia.",
+        verbTable: [
+          { en: "Was / Were", ca: "Era / Va ser (Passat de To Be)", example: "I was happy. / They were here." },
+          { en: "Went (de Go)", ca: "Vaig anar", example: "Yesterday I went to the cinema." },
+          { en: "Saw (de See)", ca: "Vaig veure", example: "We saw a wonderful show." },
+          { en: "Had (de Have)", ca: "Vaig tenir / Vaig prendre", example: "I had breakfast at nine." },
+          { en: "Ate (de Eat)", ca: "Vaig menjar", example: "She ate paella yesterday." },
+          { en: "Visited / Liked", ca: "Vaig visitar / Va agradar (-ed)", example: "We visited Rome and liked it!" }
+        ],
+        grammarTips: [
+          {
+            title: "1. Passat del verb TO BE: WAS i WERE",
+            text: "'Am' i 'Is' es converteixen en WAS (I was, he was, she was, it was). 'Are' es converteix en WERE (you were, we were, they were)."
+          },
+          {
+            title: "2. Verbs regulars: afegeixen -ED",
+            text: "Només cal posar -ed al final per a totes les persones: 'visited' (vaig visitar), 'watched' (vaig mirar), 'cooked' (vaig cuinar), 'stayed' (em vaig quedar)."
+          },
+          {
+            title: "3. Els 4 irregulars imprescindibles",
+            text: "Aprèn-los de memòria perquè surten cada dia: GO → WENT (anar), SEE → SAW (veure), HAVE → HAD (tenir/prendre), EAT → ATE (menjar)."
+          },
+          {
+            title: "4. Preguntes i negacions en passat: DID / DIDN'T",
+            text: "En passat fem servir DID per preguntar ('Did you go?' = Vas anar?) i DIDN'T per negar ('I didn't see' = No vaig veure). El verb torna a la forma normal!"
+          }
+        ],
+        phrases: [
+          { id: "8_1", topic: "Passat To Be (Was)", en: "Yesterday the weather was cold.", phonetic: "/Iésterdei de ueder uas cold/", ca: "Ahir feia fred (el temps era fred).", note: "'Was' és el passat de 'is'. S'usa amb I, he, she, it." },
+          { id: "8_2", topic: "Passat To Be (Were)", en: "We were very happy at the party.", phonetic: "/Ui uer veri hapi at de parti/", ca: "Estàvem molt contents a la festa.", note: "'Were' és el passat de 'are'. S'usa amb you, we, they." },
+          { id: "8_3", topic: "Irregular: Went", en: "Last weekend I went to the mountains.", phonetic: "/Last uíkend ai uent tu de máuntens/", ca: "El cap de setmana passat vaig anar a la muntanya.", note: "'Went' és el passat de 'go' i és igual per a totes les persones." },
+          { id: "8_4", topic: "Irregular: Saw", en: "We saw a very interesting film.", phonetic: "/Ui so a veri íntresting film/", ca: "Vam veure una pel·lícula molt interessant.", note: "'Saw' (/so/) és el passat de 'see' (veure)." },
+          { id: "8_5", topic: "Irregular: Ate", en: "Yesterday we ate fish and chips.", phonetic: "/Iésterdei ui eit fix and chips/", ca: "Ahir vam menjar peix amb patates.", note: "'Ate' (/eit/) és el passat de 'eat' (menjar)." },
+          { id: "8_6", topic: "Irregular: Had", en: "I had a great time with my family.", phonetic: "/Ai had a greit taim uiz mai fámili/", ca: "M'ho vaig passar molt bé amb la meva família.", note: "'Had' és el passat de 'have'." },
+          { id: "8_7", topic: "Regular: Visited", en: "Last summer she visited London.", phonetic: "/Last samer xi vísited London/", ca: "L'estiu passat ella va visitar Londres.", note: "'Visit' + '-ed' = 'visited'. No canvia amb 'she'!" },
+          { id: "8_8", topic: "Regular: Cooked", en: "I cooked pasta for dinner last night.", phonetic: "/Ai cukt pasta for díner last nait/", ca: "Ahir a la nit vaig cuinar pasta per sopar.", note: "'Last night' significa 'ahir a la nit'." },
+          { id: "8_9", topic: "Regular: Stayed", en: "They stayed at a nice hotel.", phonetic: "/Dei steid at a nais houtel/", ca: "Es van allotjar / quedar en un bon hotel.", note: "'Stay' significa quedar-se o allotjar-se." },
+          { id: "8_10", topic: "Negació (Didn't)", en: "I did not go to work yesterday.", phonetic: "/Ai did not gou tu uerk iésterdei/", ca: "Ahir no vaig anar a treballar.", note: "Amb 'did not / didn't', el verb torna a la forma base ('go', no 'went')." },
+          { id: "8_11", topic: "Pregunta (Did)", en: "Did you like the concert?", phonetic: "/Did iu laik de cónsert?/", ca: "Et va agradar el concert?", note: "'Did' al principi indica pregunta en passat; 'like' va en forma base." },
+          { id: "8_12", topic: "Pregunta To Be", en: "How was your weekend?", phonetic: "/Hau uas ior uíkend?/", ca: "Com va anar el teu cap de setmana?", note: "La pregunta estrella dels dilluns al matí!" }
+        ],
+        exam: [
+          {
+            type: "choice",
+            prompt: "Quin és el passat del verb 'go' per dir 'Ahir vaig anar al cinema'?",
+            options: ["Yesterday I went to the cinema.", "Yesterday I goed to the cinema.", "Yesterday I go to the cinema.", "Yesterday I was go to the cinema."],
+            correct: 0,
+            explanation: "'Go' és un verb irregular i el seu passat és 'went'."
+          },
+          {
+            type: "audio",
+            prompt: "Escolta la pregunta i tria què et pregunten:",
+            audioText: "How was your weekend?",
+            options: ["Com va anar el teu cap de setmana?", "On vas anar de vacances?", "Què vas menjar ahir?", "A quina hora vas arribar?"],
+            correct: 0,
+            explanation: "'How was your weekend?' = Com va anar el teu cap de setmana?"
+          },
+          {
+            type: "choice",
+            prompt: "Completa la frase: 'We ___ very happy at the party.' (Estàvem molt contents)",
+            options: ["were", "was", "am", "is"],
+            correct: 0,
+            explanation: "Amb 'we' (nosaltres) fem servir el passat 'were'."
+          },
+          {
+            type: "order",
+            prompt: "Ordena les paraules per dir: 'L'estiu passat ella va visitar Londres'",
+            words: ["London.", "summer", "visited", "Last", "she"],
+            answer: "Last summer she visited London.",
+            explanation: "Expressió de temps (Last summer) + subjecte (she) + verb en passat (visited) + London."
+          },
+          {
+            type: "choice",
+            prompt: "Quin és el passat irregular de 'see' (veure)?",
+            options: ["Saw", "Seed", "Ate", "Had"],
+            correct: 0,
+            explanation: "'See' → 'Saw' (vaig veure)."
+          },
+          {
+            type: "audio",
+            prompt: "Escolta l'àudio i selecciona el significat correcte:",
+            audioText: "Did you like the concert?",
+            options: ["Et va agradar el concert?", "Vas anar al concert?", "Quan és el concert?", "T'agraden els concerts?"],
+            correct: 0,
+            explanation: "'Did you like...?' pregunta si et va agradar alguna cosa en el passat."
+          },
+          {
+            type: "choice",
+            prompt: "Com es diu 'Ahir no vaig anar a treballar'?",
+            options: ["I did not go to work yesterday.", "I did not went to work yesterday.", "I not went to work yesterday.", "I wasn't go to work yesterday."],
+            correct: 0,
+            explanation: "Després de 'did not / didn't', el verb principal torna a la seva forma base ('go')."
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * IL·LUSTRACIONS SVG DE CÒMIC PER ALS NIVELLS 5 A 8
+     * =========================================================================
+     */
+    function getComicSVG(type) {
+      const svgs = {
+        team_intro: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-sky-100">
+            <rect x="0" y="92" width="220" height="28" fill="#BAE6FD"/>
+            <!-- Marc -->
+            <path d="M55 74 Q70 68 85 74 L88 105 L52 105 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="70" cy="52" r="17" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/>
+            <path d="M53 49 Q55 32 72 33 Q87 34 87 48 Q77 40 66 42 Z" fill="#451A03" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="65" cy="51" r="2" fill="#1E293B"/>
+            <circle cx="76" cy="51" r="2" fill="#1E293B"/>
+            <path d="M65 57 Q70 63 76 57" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <!-- Emma -->
+            <path d="M132 42 Q129 75 135 84 L165 84 Q171 75 168 42 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <path d="M135 74 Q150 68 165 74 L168 105 L132 105 Z" fill="#10B981" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="150" cy="52" r="17" fill="#FED7AA" stroke="#1E293B" stroke-width="2"/>
+            <path d="M133 49 Q138 33 152 34 Q165 35 167 49 Q157 41 146 43 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="145" cy="51" r="2" fill="#1E293B"/>
+            <circle cx="156" cy="51" r="2" fill="#1E293B"/>
+            <path d="M145 57 Q150 63 156 57" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <rect x="92" y="22" width="36" height="20" rx="5" fill="#FDE047" stroke="#1E293B" stroke-width="2"/>
+            <text x="98" y="35" font-size="9" font-weight="bold" fill="#1E293B">WE ARE</text>
+          </svg>`,
+
+        emma_doctor: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-teal-50">
+            <!-- Emma -->
+            <path d="M68 38 Q65 75 72 85 L108 85 Q115 75 112 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <path d="M72 72 Q90 66 108 72 L111 108 L69 108 Z" fill="#14B8A6" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="90" cy="48" r="19" fill="#FED7AA" stroke="#1E293B" stroke-width="2"/>
+            <path d="M71 45 Q76 27 92 28 Q107 29 109 45 Q98 36 85 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="84" cy="47" r="2.2" fill="#1E293B"/>
+            <circle cx="96" cy="47" r="2.2" fill="#1E293B"/>
+            <path d="M84 54 Q90 60 96 54" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Maletí mèdic -->
+            <rect x="135" y="56" width="42" height="30" rx="5" fill="#FFF" stroke="#1E293B" stroke-width="2"/>
+            <rect x="152" y="62" width="8" height="18" fill="#EF4444"/>
+            <rect x="147" y="67" width="18" height="8" fill="#EF4444"/>
+          </svg>`,
+
+        marc_energetic: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-amber-100">
+            <!-- Marc amb braços amunt -->
+            <path d="M82 72 Q100 66 118 72 L121 108 L79 108 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+            <path d="M82 75 L64 52" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+            <path d="M118 75 L136 52" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="100" cy="48" r="19" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/>
+            <path d="M81 45 Q83 26 102 27 Q119 28 119 44 Q108 35 96 37 Z" fill="#451A03" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="94" cy="47" r="2.2" fill="#1E293B"/>
+            <circle cx="107" cy="47" r="2.2" fill="#1E293B"/>
+            <path d="M93 54 Q100 63 107 54" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="146" y="45" font-size="20">⚡</text>
+          </svg>`,
+
+        marc_study: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-indigo-50">
+            <rect x="0" y="88" width="220" height="32" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+            <path d="M62 66 Q80 60 98 66 L100 88 L60 88 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="80" cy="44" r="17" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/>
+            <path d="M63 41 Q65 24 82 25 Q97 26 97 40 Q87 32 76 34 Z" fill="#451A03" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="75" cy="43" r="2" fill="#1E293B"/>
+            <circle cx="86" cy="43" r="2" fill="#1E293B"/>
+            <path d="M75 49 Q80 55 86 49" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <!-- Portàtil -->
+            <polygon points="122,88 158,88 164,62 128,62" fill="#38BDF8" stroke="#1E293B" stroke-width="2"/>
+          </svg>`,
+
+        emma_paris: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-rose-50">
+            <!-- Torre Eiffel simplificada -->
+            <polygon points="168,18 152,96 184,96" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+            <line x1="157" y1="68" x2="179" y2="68" stroke="#1E293B" stroke-width="2.5"/>
+            <!-- Emma -->
+            <path d="M68 38 Q65 75 72 85 L108 85 Q115 75 112 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <path d="M72 72 Q90 66 108 72 L111 108 L69 108 Z" fill="#10B981" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="90" cy="48" r="19" fill="#FED7AA" stroke="#1E293B" stroke-width="2"/>
+            <path d="M71 45 Q76 27 92 28 Q107 29 109 45 Q98 36 85 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="84" cy="47" r="2.2" fill="#1E293B"/>
+            <circle cx="96" cy="47" r="2.2" fill="#1E293B"/>
+            <path d="M84 54 Q90 60 96 54" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`,
+
+        both_tea: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-amber-100">
+            <rect x="0" y="90" width="220" height="30" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+            <path d="M55 68 Q70 62 85 68 L87 90 L53 90 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="70" cy="46" r="16" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/>
+            <path d="M54 43 Q56 27 72 28 Q86 29 86 42 Q76 35 66 37 Z" fill="#451A03" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="65" cy="45" r="2" fill="#1E293B"/>
+            <circle cx="75" cy="45" r="2" fill="#1E293B"/>
+            <path d="M65 51 Q70 56 75 51" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <text x="102" y="75" font-size="22">🫖</text>
+            <path d="M135 68 Q150 62 165 68 L167 90 L133 90 Z" fill="#10B981" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="150" cy="46" r="16" fill="#FED7AA" stroke="#1E293B" stroke-width="2"/>
+            <path d="M134 43 Q139 28 152 29 Q164 30 166 43 Q156 36 146 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="145" cy="45" r="2" fill="#1E293B"/>
+            <circle cx="155" cy="45" r="2" fill="#1E293B"/>
+            <path d="M145 51 Q150 56 155 51" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+          </svg>`,
+
+        emma_bike: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-lime-100">
+            <!-- Rodes bicicleta -->
+            <circle cx="135" cy="84" r="14" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+            <circle cx="178" cy="84" r="14" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+            <line x1="135" y1="84" x2="156" y2="66" stroke="#EF4444" stroke-width="2.5"/>
+            <line x1="156" y1="66" x2="178" y2="84" stroke="#EF4444" stroke-width="2.5"/>
+            <!-- Emma -->
+            <path d="M58 38 Q55 75 62 85 L98 85 Q105 75 102 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <path d="M62 72 Q80 66 98 72 L101 108 L59 108 Z" fill="#10B981" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="80" cy="48" r="19" fill="#FED7AA" stroke="#1E293B" stroke-width="2"/>
+            <path d="M61 45 Q66 27 82 28 Q97 29 99 45 Q88 36 75 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="74" cy="47" r="2.2" fill="#1E293B"/>
+            <circle cx="86" cy="47" r="2.2" fill="#1E293B"/>
+            <path d="M74 54 Q80 60 86 54" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`,
+
+        marc_swim: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-sky-200">
+            <!-- Onades d'aigua -->
+            <path d="M0 80 Q25 70 50 80 T100 80 T150 80 T200 80 L220 80 L220 120 L0 120 Z" fill="#0284C7" stroke="#1E293B" stroke-width="2"/>
+            <!-- Cap Marc sortint de l'aigua -->
+            <circle cx="105" cy="58" r="19" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/>
+            <path d="M86 55 Q88 36 107 37 Q124 38 124 54 Q113 45 101 47 Z" fill="#451A03" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="99" cy="57" r="2.2" fill="#1E293B"/>
+            <circle cx="112" cy="57" r="2.2" fill="#1E293B"/>
+            <path d="M100 66 Q106 62 112 66" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="142" y="48" font-size="18">💦</text>
+          </svg>`,
+
+        both_tickets: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-amber-50">
+            <!-- Marc -->
+            <path d="M58 72 Q76 66 94 72 L97 108 L55 108 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="76" cy="48" r="19" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/>
+            <path d="M57 45 Q59 26 78 27 Q95 28 95 44 Q84 35 72 37 Z" fill="#451A03" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="70" cy="47" r="2.2" fill="#1E293B"/>
+            <circle cx="83" cy="47" r="2.2" fill="#1E293B"/>
+            <path d="M70 54 Q76 60 83 54" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Bitllets -->
+            <rect x="122" y="48" width="52" height="26" rx="4" fill="#FDE047" stroke="#1E293B" stroke-width="2" transform="rotate(-8 122 48)"/>
+            <text x="130" y="64" font-size="9" font-weight="bold" fill="#1E293B" transform="rotate(-8 122 48)">TICKET x2</text>
+          </svg>`,
+
+        emma_ask_weekend: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-violet-50">
+            <path d="M88 38 Q85 75 92 85 L128 85 Q135 75 132 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <path d="M92 72 Q110 66 128 72 L131 108 L89 108 Z" fill="#10B981" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="110" cy="48" r="19" fill="#FED7AA" stroke="#1E293B" stroke-width="2"/>
+            <path d="M91 45 Q96 27 112 28 Q127 29 129 45 Q118 36 105 38 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="104" cy="47" r="2.2" fill="#1E293B"/>
+            <circle cx="116" cy="47" r="2.2" fill="#1E293B"/>
+            <path d="M104 54 Q110 60 116 54" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="145" y="45" font-size="20">🗓️</text>
+          </svg>`,
+
+        marc_castle: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-sky-100">
+            <!-- Muntanyes i castell -->
+            <polygon points="120,95 155,35 190,95" fill="#86EFAC" stroke="#1E293B" stroke-width="2"/>
+            <rect x="145" y="48" width="22" height="22" fill="#FDE68A" stroke="#1E293B" stroke-width="2"/>
+            <!-- Marc -->
+            <path d="M52 72 Q70 66 88 72 L91 108 L49 108 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="70" cy="48" r="19" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/>
+            <path d="M51 45 Q53 26 72 27 Q89 28 89 44 Q78 35 66 37 Z" fill="#451A03" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="64" cy="47" r="2.2" fill="#1E293B"/>
+            <circle cx="77" cy="47" r="2.2" fill="#1E293B"/>
+            <path d="M64 54 Q70 61 77 54" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`,
+
+        both_weekend: `
+          <svg viewBox="0 0 220 120" class="w-full h-28 rounded-xl border-2 border-slate-900 bg-amber-100">
+            <rect x="0" y="92" width="220" height="28" fill="#FDE047"/>
+            <path d="M55 74 Q70 68 85 74 L88 105 L52 105 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="70" cy="52" r="17" fill="#FDBA74" stroke="#1E293B" stroke-width="2"/>
+            <path d="M53 49 Q55 32 72 33 Q87 34 87 48 Q77 40 66 42 Z" fill="#451A03" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="65" cy="51" r="2" fill="#1E293B"/>
+            <circle cx="76" cy="51" r="2" fill="#1E293B"/>
+            <path d="M65 57 Q70 64 76 57" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M132 42 Q129 75 135 84 L165 84 Q171 75 168 42 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <path d="M135 74 Q150 68 165 74 L168 105 L132 105 Z" fill="#10B981" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="150" cy="52" r="17" fill="#FED7AA" stroke="#1E293B" stroke-width="2"/>
+            <path d="M133 49 Q138 33 152 34 Q165 35 167 49 Q157 41 146 43 Z" fill="#D97706" stroke="#1E293B" stroke-width="2"/>
+            <circle cx="145" cy="51" r="2" fill="#1E293B"/>
+            <circle cx="156" cy="51" r="2" fill="#1E293B"/>
+            <path d="M145 57 Q150 64 156 57" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="98" y="42" font-size="22">🎬</text>
+          </svg>`
+      };
+      return svgs[type] || svgs.team_intro;
+    }
+
+    /**
+     * =========================================================================
+     * ESTAT I PERSISTÈNCIA (CLAU PRÒPIA PER A LA PART 2)
+     * =========================================================================
+     */
+    const STORAGE_KEY_PART2 = "hellomarc_english_part2_verbs_v1";
+
+    const defaultState = {
+      currentLevelId: 5,
+      currentTab: "practice", // 'practice' | 'review' | 'verbs' | 'list' | 'exam'
+      direction: "en-ca",     // 'en-ca' | 'ca-en'
+      autoPlay: false,
+      comicVisible: true,
+      cardIndex: 0,
+      masteredIds: [],
+      starredIds: [],
+      completedLevels: [],
+      bonusStars: 0,
+      notesByLevel: {
+        5: "",
+        6: "",
+        7: "",
+        8: ""
+      }
+    };
+
+    let state = loadState();
+    let examState = {
+      qIndex: 0,
+      score: 0,
+      answered: false,
+      selectedWords: []
+    };
+    let studySeconds = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PART2);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultState)),
+          ...parsed,
+          notesByLevel: { ...defaultState.notesByLevel, ...(parsed.notesByLevel || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PART2, JSON.stringify(state));
+      } catch (e) {
+        console.warn("No s'ha pogut guardar:", e);
+      }
+    }
+
+    function getCurrentLevel() {
+      return COURSE_PART2_DATA.find(l => l.id === state.currentLevelId) || COURSE_PART2_DATA[0];
+    }
+
+    /**
+     * =========================================================================
+     * SÍNTESI DE VEU (TTS) I RECONEIXEMENT DE PRONUNCIACIÓ (MICRÒFON)
+     * =========================================================================
+     */
+    function speakEnglish(text, rate = 0.95) {
+      if (!("speechSynthesis" in window)) {
+        showToast("El teu navegador no suporta àudio de veu.", "🔇");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = rate;
+      utterance.pitch = 1.02;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => v.lang.startsWith("en-GB") || v.lang.startsWith("en-US"));
+      if (preferred) utterance.voice = preferred;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    let recognition = null;
+    let isListening = false;
+
+    function startPronunciationCheck(targetEnglishText) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const feedbackBox = document.getElementById("speech-feedback-box");
+      const micBtn = document.getElementById("btn-mic");
+
+      if (!SpeechRecognition) {
+        feedbackBox.classList.remove("hidden");
+        feedbackBox.innerHTML = `<p class="font-bold text-amber-900">⚠️ El teu navegador no admet reconeixement de micròfon (prova-ho amb Chrome o Edge). Mentrestant, escolta l'àudio 🔊 i repeteix en veu alta!</p>`;
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add("mic-listening");
+        micBtn.innerHTML = `<span class="text-lg">🎙️</span> Escoltant...`;
+        feedbackBox.classList.remove("hidden");
+        feedbackBox.innerHTML = `<p class="font-bold text-rose-700 animate-pulse">Parla ara en anglès: "${targetEnglishText}"</p>`;
+      };
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        const cleanTarget = targetEnglishText.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+        const cleanSpoken = spoken.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+
+        const targetWords = cleanTarget.split(/\s+/);
+        const spokenWords = cleanSpoken.split(/\s+/);
+        const matches = targetWords.filter(w => spokenWords.includes(w)).length;
+        const ratio = targetWords.length > 0 ? matches / targetWords.length : 0;
+
+        if (ratio >= 0.75) {
+          feedbackBox.innerHTML = `
+            <p class="font-extrabold text-emerald-800">🎉 Excel·lent pronunciació!</p>
+            <p class="text-xs font-semibold text-slate-700 mt-0.5">He entès: <em>"${spoken}"</em></p>
+          `;
+        } else if (ratio >= 0.4) {
+          feedbackBox.innerHTML = `
+            <p class="font-extrabold text-amber-800">👍 Molt a prop! Torna-ho a provar.</p>
+            <p class="text-xs font-semibold text-slate-700 mt-0.5">He entès: <em>"${spoken}"</em> · Objectiu: <strong>"${targetEnglishText}"</strong></p>
+          `;
+        } else {
+          feedbackBox.innerHTML = `
+            <p class="font-extrabold text-rose-800">🔄 No s'ha entès bé, prova a parlar més clar.</p>
+            <p class="text-xs font-semibold text-slate-700 mt-0.5">He entès: <em>"${spoken}"</em> · Escolta el botó 🐢 Lent i repeteix.</p>
+          `;
+        }
+      };
+
+      recognition.onerror = () => {
+        feedbackBox.innerHTML = `<p class="font-bold text-slate-700">No s'ha detectat cap veu o hi ha hagut un error de micròfon. Torna-ho a intentar!</p>`;
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove("mic-listening");
+        micBtn.innerHTML = `<span class="text-lg">🎤</span> Pronunciar`;
+      };
+
+      recognition.start();
+    }
+
+    /**
+     * =========================================================================
+     * RENDERITZACIÓ PRINCIPAL
+     * =========================================================================
+     */
+    function renderAll() {
+      renderHeaderStats();
+      renderLevelsSelector();
+      renderComicBanner();
+      renderTabsState();
+      renderActiveView();
+    }
+
+    function renderHeaderStats() {
+      const totalPhrases = COURSE_PART2_DATA.reduce((acc, lvl) => acc + lvl.phrases.length, 0);
+      const masteredCount = state.masteredIds.length;
+      const totalStars = masteredCount * 2 + state.bonusStars;
+
+      document.getElementById("global-stars").textContent = totalStars;
+      document.getElementById("global-mastered").textContent = `${masteredCount}/${totalPhrases}`;
+    }
+
+    function renderLevelsSelector() {
+      const grid = document.getElementById("levels-grid");
+      grid.innerHTML = COURSE_PART2_DATA.map(lvl => {
+        const isSelected = lvl.id === state.currentLevelId;
+        const isCompleted = state.completedLevels.includes(lvl.id);
+        const masteredInLvl = lvl.phrases.filter(p => state.masteredIds.includes(p.id)).length;
+        const pct = Math.round((masteredInLvl / lvl.phrases.length) * 100);
+
+        return `
+          <button onclick="selectLevel(${lvl.id})" class="comic-btn p-3 text-left flex flex-col justify-between transition-all ${isSelected ? lvl.color + ' ring-4 ring-slate-900/20' : 'bg-white hover:bg-slate-50'}">
+            <div class="flex items-center justify-between w-full mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-900 text-white">
+                ${lvl.shortTitle}
+              </span>
+              <span class="text-lg">${isCompleted ? "🏅" : lvl.icon}</span>
+            </div>
+            <div class="font-bold text-sm sm:text-base text-slate-900 leading-tight my-1">
+              ${lvl.name}
+            </div>
+            <div class="w-full mt-1.5">
+              <div class="flex justify-between text-[11px] font-extrabold text-slate-700 mb-0.5">
+                <span>${isCompleted ? "✔ Examen aprovat" : `${masteredInLvl}/${lvl.phrases.length} frases`}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-white/80 rounded-full border border-slate-900 overflow-hidden">
+                <div class="h-full bg-slate-900 transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderComicBanner() {
+      const lvl = getCurrentLevel();
+      document.getElementById("level-badge").textContent = `NIVELL ${lvl.id}`;
+      document.getElementById("level-title").textContent = lvl.fullTitle;
+
+      const wrapper = document.getElementById("comic-panels-wrapper");
+      const toggleBtn = document.getElementById("btn-toggle-comic");
+
+      if (!state.comicVisible) {
+        wrapper.classList.add("hidden");
+        toggleBtn.textContent = "Mostrar còmic ▾";
+        return;
+      }
+
+      wrapper.classList.remove("hidden");
+      toggleBtn.textContent = "Amagar còmic ▴";
+
+      wrapper.innerHTML = lvl.comicPanels.map(panel => `
+        <div class="comic-card-sm p-2.5 bg-white flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase text-slate-500">${panel.caption}</span>
+            <button onclick="speakEnglish('${panel.en.replace(/'/g, "\\'")}')" class="text-xs bg-sky-200 hover:bg-sky-300 border border-slate-900 px-2 py-0.5 rounded-full font-bold" title="Escoltar vinyeta">
+              🔊 Escoltar
+            </button>
+          </div>
+          ${getComicSVG(panel.svgType)}
+          <div class="speech-bubble text-xs">
+            <p class="font-extrabold text-slate-900">
+              <span class="text-indigo-700">${panel.speaker}:</span> "${panel.en}"
+            </p>
+            <p class="text-slate-600 font-semibold mt-0.5 italic">
+              ${panel.ca}
+            </p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTabsState() {
+      const lvl = getCurrentLevel();
+      const starredInLevel = lvl.phrases.filter(p => state.starredIds.includes(p.id)).length;
+      document.getElementById("star-count-tab").textContent = starredInLevel;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const tab = btn.getAttribute("data-tab");
+        if (tab === state.currentTab) {
+          btn.classList.remove("bg-white", "text-slate-700", "bg-emerald-300", "bg-emerald-100");
+          btn.classList.add(tab === "exam" ? "bg-emerald-400" : "bg-amber-300", "text-slate-900");
+        } else {
+          btn.classList.remove("bg-amber-300", "bg-emerald-400", "text-slate-900");
+          btn.classList.add(tab === "exam" ? "bg-emerald-100" : "bg-white", "text-slate-700");
+        }
+      });
+
+      const dirControls = document.getElementById("direction-controls");
+      if (state.currentTab === "practice" || state.currentTab === "review") {
+        dirControls.classList.remove("hidden");
+        document.getElementById("dir-label").textContent =
+          state.direction === "en-ca" ? "Anglès → Català" : "Català → Anglès";
+      } else {
+        dirControls.classList.add("hidden");
+      }
+    }
+
+    function renderActiveView() {
+      document.getElementById("view-flashcards").classList.add("hidden");
+      document.getElementById("view-verbs").classList.add("hidden");
+      document.getElementById("view-list").classList.add("hidden");
+      document.getElementById("view-exam").classList.add("hidden");
+
+      if (state.currentTab === "practice" || state.currentTab === "review") {
+        document.getElementById("view-flashcards").classList.remove("hidden");
+        renderFlashcardView();
+      } else if (state.currentTab === "verbs") {
+        document.getElementById("view-verbs").classList.remove("hidden");
+        renderVerbsGuideView();
+      } else if (state.currentTab === "list") {
+        document.getElementById("view-list").classList.remove("hidden");
+        renderListView();
+      } else if (state.currentTab === "exam") {
+        document.getElementById("view-exam").classList.remove("hidden");
+        renderExamView();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * VISTA FLASHCARDS (PRACTICAR I REPÀS)
+     * =========================================================================
+     */
+    function getActiveDeck() {
+      const lvl = getCurrentLevel();
+      if (state.currentTab === "review") {
+        return lvl.phrases.filter(p => state.starredIds.includes(p.id));
+      }
+      return lvl.phrases;
+    }
+
+    function renderFlashcardView() {
+      const lvl = getCurrentLevel();
+      const deck = getActiveDeck();
+
+      const masteredCount = lvl.phrases.filter(p => state.masteredIds.includes(p.id)).length;
+      const pct = Math.round((masteredCount / lvl.phrases.length) * 100);
+      document.getElementById("level-progress-bar").style.width = `${pct}%`;
+      document.getElementById("level-progress-text").textContent = `${pct}%`;
+
+      document.getElementById("autoplay-status").textContent = state.autoPlay ? "ON" : "OFF";
+      const autoBtn = document.getElementById("btn-autoplay");
+      autoBtn.classList.toggle("bg-sky-200", state.autoPlay);
+      autoBtn.classList.toggle("bg-slate-100", !state.autoPlay);
+
+      const cardContainer = document.getElementById("flashcard-container");
+      const emptyReview = document.getElementById("empty-review-state");
+
+      if (deck.length === 0) {
+        cardContainer.classList.add("hidden");
+        emptyReview.classList.remove("hidden");
+        document.getElementById("card-counter").textContent = "0 / 0";
+        return;
+      }
+
+      cardContainer.classList.remove("hidden");
+      emptyReview.classList.add("hidden");
+
+      if (state.cardIndex >= deck.length) state.cardIndex = 0;
+      const phrase = deck[state.cardIndex];
+
+      document.getElementById("card-counter").textContent = `${state.cardIndex + 1} / ${deck.length}`;
+      document.getElementById("card-topic-tag").textContent = phrase.topic;
+
+      const isMastered = state.masteredIds.includes(phrase.id);
+      document.getElementById("card-mastered-badge").classList.toggle("invisible", !isMastered);
+
+      const isStarred = state.starredIds.includes(phrase.id);
+      const starBtn = document.getElementById("btn-star-card");
+      starBtn.textContent = isStarred ? "⭐" : "☆";
+      starBtn.classList.toggle("bg-amber-200", isStarred);
+
+      const qLang = document.getElementById("card-prompt-lang");
+      const qText = document.getElementById("card-question-text");
+      const qPhonetic = document.getElementById("card-phonetic");
+      const aText = document.getElementById("card-answer-text");
+      const aNote = document.getElementById("card-note-text");
+
+      if (state.direction === "en-ca") {
+        qLang.textContent = "🇬🇧 Anglès · Què significa en català?";
+        qText.textContent = phrase.en;
+        qPhonetic.textContent = `🗣️ Pronúncia aprox.: ${phrase.phonetic}`;
+        qPhonetic.classList.remove("hidden");
+        aText.textContent = phrase.ca;
+      } else {
+        qLang.textContent = "Català · Com es diu en anglès?";
+        qText.textContent = phrase.ca;
+        qPhonetic.classList.add("hidden");
+        aText.innerHTML = `${phrase.en} <span class="block text-sm font-semibold text-amber-900 mt-1">${phrase.phonetic}</span>`;
+      }
+
+      aNote.textContent = phrase.note;
+      document.getElementById("card-answer-box").classList.add("hidden");
+      document.getElementById("speech-feedback-box").classList.add("hidden");
+    }
+
+    function nextCard() {
+      const deck = getActiveDeck();
+      if (deck.length === 0) return;
+      state.cardIndex = (state.cardIndex + 1) % deck.length;
+      saveState();
+      renderFlashcardView();
+
+      if (state.autoPlay) {
+        const nextPhrase = getActiveDeck()[state.cardIndex];
+        if (nextPhrase) speakEnglish(nextPhrase.en);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * VISTA GUIA DE VERBS I ANOTACIONS
+     * =========================================================================
+     */
+    function renderVerbsGuideView() {
+      const lvl = getCurrentLevel();
+      document.getElementById("verbs-guide-title").innerHTML = `<span>🔤</span> Verbs clau del ${lvl.shortTitle}: ${lvl.name}`;
+      document.getElementById("verbs-guide-intro").textContent = lvl.verbsIntro;
+
+      const tableContainer = document.getElementById("verbs-table-container");
+      tableContainer.innerHTML = lvl.verbTable.map(item => `
+        <div class="comic-card-sm p-3.5 bg-amber-50/70 flex flex-col justify-between gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-extrabold text-base text-indigo-900">${item.en}</p>
+              <p class="text-xs font-bold text-slate-600">${item.ca}</p>
+            </div>
+            <button onclick="speakEnglish('${item.example.replace(/'/g, "\\'")}')" class="comic-btn bg-sky-200 hover:bg-sky-300 px-2.5 py-1 text-xs" title="Escoltar exemple">
+              🔊
+            </button>
+          </div>
+          <p class="text-xs font-semibold text-slate-800 bg-white px-2.5 py-1.5 rounded-lg border border-slate-300">
+            Ex: <em>${item.example}</em>
+          </p>
+        </div>
+      `).join("");
+
+      const tipsContainer = document.getElementById("grammar-tips-container");
+      tipsContainer.innerHTML = lvl.grammarTips.map(tip => `
+        <div class="comic-card-sm p-4 bg-sky-50/60">
+          <h4 class="font-extrabold text-base text-slate-900 mb-1">${tip.title}</h4>
+          <p class="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed">${tip.text}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("unit-notes-textarea").value = state.notesByLevel[lvl.id] || "";
+    }
+
+    /**
+     * =========================================================================
+     * VISTA TOTA LA LLISTA
+     * =========================================================================
+     */
+    function renderListView() {
+      const lvl = getCurrentLevel();
+      document.getElementById("list-count-badge").textContent = `${lvl.phrases.length} frases`;
+      const container = document.getElementById("phrases-list-container");
+
+      container.innerHTML = lvl.phrases.map((p, idx) => {
+        const isStarred = state.starredIds.includes(p.id);
+        const isMastered = state.masteredIds.includes(p.id);
+
+        return `
+          <div class="comic-card-sm p-3.5 sm:p-4 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-xs font-extrabold bg-slate-900 text-white px-2 py-0.5 rounded-md">#${idx + 1}</span>
+                <span class="text-xs font-bold bg-orange-100 text-orange-950 px-2 py-0.5 rounded-md border border-slate-900">${p.topic}</span>
+                ${isMastered ? `<span class="text-xs font-extrabold text-emerald-700">✅ Apresa</span>` : ""}
+              </div>
+              <p class="text-base sm:text-lg font-extrabold text-slate-900">${p.en}</p>
+              <p class="text-xs font-semibold text-amber-800">${p.phonetic}</p>
+              <p class="text-sm font-bold text-slate-700 mt-1">→ ${p.ca}</p>
+              <p class="text-xs text-slate-500 mt-1">💡 ${p.note}</p>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button onclick="speakEnglish('${p.en.replace(/'/g, "\\'")}', 0.95)" class="comic-btn bg-sky-200 hover:bg-sky-300 px-3 py-2 text-sm" title="Escoltar">
+                🔊
+              </button>
+              <button onclick="speakEnglish('${p.en.replace(/'/g, "\\'")}', 0.62)" class="comic-btn bg-teal-200 hover:bg-teal-300 px-3 py-2 text-sm" title="Escoltar lent">
+                🐢
+              </button>
+              <button onclick="toggleStarById('${p.id}')" class="comic-btn ${isStarred ? 'bg-amber-300' : 'bg-white'} px-3 py-2 text-sm" title="Marcar per repassar">
+                ${isStarred ? "⭐" : "☆"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =========================================================================
+     * VISTA EXAMEN INTERACTIU
+     * =========================================================================
+     */
+    function resetExam() {
+      examState = {
+        qIndex: 0,
+        score: 0,
+        answered: false,
+        selectedWords: []
+      };
+    }
+
+    function renderExamView() {
+      const lvl = getCurrentLevel();
+      const questions = lvl.exam;
+      document.getElementById("exam-title").textContent = `Examen del ${lvl.shortTitle}: ${lvl.name}`;
+
+      const qArea = document.getElementById("exam-question-area");
+      const rArea = document.getElementById("exam-result-area");
+      const pill = document.getElementById("exam-progress-pill");
+
+      if (examState.qIndex >= questions.length) {
+        qArea.classList.add("hidden");
+        rArea.classList.remove("hidden");
+        pill.textContent = "Completat!";
+        renderExamResults();
+        return;
+      }
+
+      qArea.classList.remove("hidden");
+      rArea.classList.add("hidden");
+      pill.textContent = `Pregunta ${examState.qIndex + 1} / ${questions.length}`;
+
+      const q = questions[examState.qIndex];
+      examState.answered = false;
+      examState.selectedWords = [];
+
+      let questionBodyHTML = `
+        <div class="mb-4">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900 mb-2">
+            ${q.type === "audio" ? "🎧 Comprensió auditiva" : q.type === "order" ? "🧩 Ordena la frase" : "🔤 Pràctica de verbs"}
+          </span>
+          <h4 class="text-lg sm:text-xl font-extrabold text-slate-900">${q.prompt}</h4>
+        </div>
+      `;
+
+      if (q.type === "audio") {
+        questionBodyHTML += `
+          <div class="mb-5 flex justify-center">
+            <button onclick="speakEnglish('${q.audioText.replace(/'/g, "\\'")}', 0.9)" class="comic-btn bg-sky-300 hover:bg-sky-400 px-6 py-3 text-base flex items-center gap-2">
+              <span class="text-xl">🔊</span> Escoltar l'àudio de la pregunta
+            </button>
+          </div>
+        `;
+      }
+
+      if (q.type === "choice" || q.type === "audio") {
+        questionBodyHTML += `
+          <div class="flex flex-col gap-2.5" id="exam-options-list">
+            ${q.options.map((opt, idx) => `
+              <button onclick="submitChoiceAnswer(${idx})" class="exam-opt-btn comic-btn bg-white hover:bg-amber-50 p-3.5 text-left text-sm sm:text-base flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+                  ${String.fromCharCode(65 + idx)}
+                </span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      } else if (q.type === "order") {
+        questionBodyHTML += `
+          <div class="mb-4">
+            <div id="order-built-box" class="min-h-[54px] p-3 rounded-xl border-2.5 border-dashed border-slate-900 bg-amber-50 flex flex-wrap gap-2 items-center mb-3">
+              <span class="text-xs font-bold text-slate-400">Fes clic a les paraules de sota per construir la frase...</span>
+            </div>
+            <div id="order-pool-box" class="flex flex-wrap gap-2 justify-center mb-4">
+              ${q.words.map((w, idx) => `
+                <button onclick="toggleOrderWord(${idx}, '${w.replace(/'/g, "\\'")}')" id="word-chip-${idx}" class="comic-btn bg-white hover:bg-sky-100 px-3.5 py-2 text-sm sm:text-base">
+                  ${w}
+                </button>
+              `).join("")}
+            </div>
+            <div class="flex justify-center">
+              <button id="btn-check-order" onclick="submitOrderAnswer()" class="comic-btn bg-emerald-300 hover:bg-emerald-400 px-6 py-2.5 text-sm sm:text-base">
+                Comprovar frase ✔
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      questionBodyHTML += `
+        <div id="exam-feedback" class="hidden mt-5 p-4 rounded-xl border-2.5 border-slate-900"></div>
+        <div id="exam-next-wrap" class="hidden mt-4 flex justify-end">
+          <button onclick="nextExamQuestion()" class="comic-btn bg-slate-900 text-white px-5 py-2.5 text-sm sm:text-base">
+            Següent pregunta ➡️
+          </button>
+        </div>
+      `;
+
+      qArea.innerHTML = questionBodyHTML;
+
+      if (q.type === "audio") {
+        setTimeout(() => speakEnglish(q.audioText, 0.9), 250);
+      }
+    }
+
+    function submitChoiceAnswer(selectedIdx) {
+      if (examState.answered) return;
+      examState.answered = true;
+
+      const q = getCurrentLevel().exam[examState.qIndex];
+      const isCorrect = selectedIdx === q.correct;
+      if (isCorrect) examState.score++;
+
+      document.querySelectorAll(".exam-opt-btn").forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.classList.remove("bg-white");
+          btn.classList.add("bg-emerald-300");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove("bg-white");
+          btn.classList.add("bg-rose-300");
+        }
+      });
+
+      showExamFeedback(isCorrect, q.explanation);
+    }
+
+    function toggleOrderWord(idx, word) {
+      if (examState.answered) return;
+      const chip = document.getElementById(`word-chip-${idx}`);
+      const existingPos = examState.selectedWords.findIndex(item => item.idx === idx);
+
+      if (existingPos !== -1) {
+        examState.selectedWords.splice(existingPos, 1);
+        chip.classList.remove("opacity-40");
+      } else {
+        examState.selectedWords.push({ idx, word });
+        chip.classList.add("opacity-40");
+      }
+
+      const builtBox = document.getElementById("order-built-box");
+      if (examState.selectedWords.length === 0) {
+        builtBox.innerHTML = `<span class="text-xs font-bold text-slate-400">Fes clic a les paraules de sota per construir la frase...</span>`;
+      } else {
+        builtBox.innerHTML = examState.selectedWords.map(item => `
+          <span class="bg-white border-2 border-slate-900 px-3 py-1 rounded-lg font-extrabold text-sm shadow-[2px_2px_0px_#0f172a]">
+            ${item.word}
+          </span>
+        `).join("");
+      }
+    }
+
+    function submitOrderAnswer() {
+      if (examState.answered) return;
+      const q = getCurrentLevel().exam[examState.qIndex];
+      if (examState.selectedWords.length === 0) {
+        showToast("Selecciona les paraules abans de comprovar!", "🧩");
+        return;
+      }
+
+      examState.answered = true;
+      document.getElementById("btn-check-order").disabled = true;
+
+      const userSentence = examState.selectedWords.map(w => w.word).join(" ").trim();
+      const isCorrect = userSentence.toLowerCase() === q.answer.toLowerCase();
+      if (isCorrect) examState.score++;
+
+      showExamFeedback(
+        isCorrect,
+        `${isCorrect ? "" : `La frase correcta és: <strong>"${q.answer}"</strong>. `}${q.explanation}`
+      );
+      if (isCorrect) speakEnglish(q.answer);
+    }
+
+    function showExamFeedback(isCorrect, explanation) {
+      const fb = document.getElementById("exam-feedback");
+      fb.classList.remove("hidden", "bg-emerald-100", "bg-rose-100");
+      fb.classList.add(isCorrect ? "bg-emerald-100" : "bg-rose-100");
+      fb.innerHTML = `
+        <p class="font-extrabold text-base ${isCorrect ? "text-emerald-900" : "text-rose-900"}">
+          ${isCorrect ? "✅ Correcte! Molt ben fet!" : "❌ No exactament..."}
+        </p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-1">${explanation}</p>
+      `;
+      document.getElementById("exam-next-wrap").classList.remove("hidden");
+    }
+
+    function nextExamQuestion() {
+      examState.qIndex++;
+      renderExamView();
+    }
+
+    function renderExamResults() {
+      const lvl = getCurrentLevel();
+      const total = lvl.exam.length;
+      const pct = Math.round((examState.score / total) * 100);
+      const passed = pct >= 70;
+      const rArea = document.getElementById("exam-result-area");
+
+      let rewardHTML = "";
+      if (passed) {
+        if (!state.completedLevels.includes(lvl.id)) {
+          state.completedLevels.push(lvl.id);
+          state.bonusStars += 20;
+          saveState();
+          renderHeaderStats();
+          renderLevelsSelector();
+          rewardHTML = `<div class="mt-3 inline-block bg-amber-300 border-2 border-slate-900 px-4 py-1.5 rounded-full font-extrabold text-sm">🎉 Has guanyat +20 ⭐ de bonificació!</div>`;
+        } else {
+          rewardHTML = `<div class="mt-3 inline-block bg-emerald-200 border-2 border-slate-900 px-4 py-1.5 rounded-full font-extrabold text-sm">🏅 Ja tens aquest nivell de verbs superat!</div>`;
+        }
+      }
+
+      const nextLvl = COURSE_PART2_DATA.find(l => l.id === lvl.id + 1);
+
+      rArea.innerHTML = `
+        <div class="text-6xl mb-3">${passed ? "🏆" : "💪"}</div>
+        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">
+          ${passed ? "Genial! Has aprovat l'examen!" : "Gairebé! Torna-ho a intentar"}
+        </h3>
+        <p class="text-lg font-extrabold text-slate-700 mt-2">
+          Puntuació: <span class="text-indigo-700">${examState.score} de ${total}</span> (${pct}%)
+        </p>
+        ${rewardHTML}
+        <p class="text-sm font-semibold text-slate-600 mt-3 max-w-md mx-auto">
+          ${passed
+            ? "Ja domines aquests verbs bàsics en anglès. Continua així!"
+            : "Necessites almenys un 70% d'encerts per superar l'examen. Consulta la pestanya 'Guia i Verbs' i torna a provar-ho!"}
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 mt-6">
+          <button onclick="resetExam(); renderExamView();" class="comic-btn bg-white hover:bg-slate-100 px-5 py-2.5 text-sm">
+            🔄 Repetir examen
+          </button>
+          ${passed && nextLvl ? `
+            <button onclick="selectLevel(${nextLvl.id})" class="comic-btn bg-amber-300 hover:bg-amber-400 px-5 py-2.5 text-sm">
+              Passar al ${nextLvl.shortTitle}: ${nextLvl.name} ➡️
+            </button>
+          ` : `
+            <button onclick="switchTab('verbs')" class="comic-btn bg-sky-300 hover:bg-sky-400 px-5 py-2.5 text-sm">
+              🔤 Repassar taula de verbs
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * ESDEVENIMENTS I CONTROL D'ACCIONS
+     * =========================================================================
+     */
+    function selectLevel(levelId) {
+      state.currentLevelId = levelId;
+      state.cardIndex = 0;
+      if (state.currentTab === "exam") resetExam();
+      saveState();
+      renderAll();
+    }
+
+    function switchTab(tabName) {
+      state.currentTab = tabName;
+      state.cardIndex = 0;
+      if (tabName === "exam") resetExam();
+      saveState();
+      renderTabsState();
+      renderActiveView();
+    }
+
+    function toggleStarById(phraseId) {
+      const idx = state.starredIds.indexOf(phraseId);
+      if (idx === -1) {
+        state.starredIds.push(phraseId);
+        showToast("Afegida a Repàs ⭐", "⭐");
+      } else {
+        state.starredIds.splice(idx, 1);
+        showToast("Tret de Repàs", "☆");
+      }
+      saveState();
+      renderTabsState();
+      renderActiveView();
+    }
+
+    function showToast(msg, icon = "✨") {
+      const toast = document.getElementById("toast-banner");
+      document.getElementById("toast-icon").textContent = icon;
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      document.getElementById("btn-toggle-comic").addEventListener("click", () => {
+        state.comicVisible = !state.comicVisible;
+        saveState();
+        renderComicBanner();
+      });
+
+      document.getElementById("btn-toggle-dir").addEventListener("click", () => {
+        state.direction = state.direction === "en-ca" ? "ca-en" : "en-ca";
+        saveState();
+        renderTabsState();
+        renderFlashcardView();
+      });
+
+      document.getElementById("btn-autoplay").addEventListener("click", () => {
+        state.autoPlay = !state.autoPlay;
+        saveState();
+        renderFlashcardView();
+        if (state.autoPlay) {
+          const current = getActiveDeck()[state.cardIndex];
+          if (current) speakEnglish(current.en);
+        }
+      });
+
+      document.getElementById("btn-speak-normal").addEventListener("click", () => {
+        const current = getActiveDeck()[state.cardIndex];
+        if (current) speakEnglish(current.en, 0.95);
+      });
+
+      document.getElementById("btn-speak-slow").addEventListener("click", () => {
+        const current = getActiveDeck()[state.cardIndex];
+        if (current) speakEnglish(current.en, 0.62);
+      });
+
+      document.getElementById("btn-mic").addEventListener("click", () => {
+        const current = getActiveDeck()[state.cardIndex];
+        if (current) startPronunciationCheck(current.en);
+      });
+
+      document.getElementById("btn-star-card").addEventListener("click", () => {
+        const current = getActiveDeck()[state.cardIndex];
+        if (current) toggleStarById(current.id);
+      });
+
+      document.getElementById("btn-reveal").addEventListener("click", () => {
+        document.getElementById("card-answer-box").classList.remove("hidden");
+        const current = getActiveDeck()[state.cardIndex];
+        if (current && state.direction === "ca-en") {
+          speakEnglish(current.en, 0.95);
+        }
+      });
+
+      document.getElementById("btn-mastered").addEventListener("click", () => {
+        const deck = getActiveDeck();
+        const current = deck[state.cardIndex];
+        if (!current) return;
+
+        if (!state.masteredIds.includes(current.id)) {
+          state.masteredIds.push(current.id);
+          saveState();
+          renderHeaderStats();
+          renderLevelsSelector();
+          showToast("Frase apresa! +2 ⭐", "✅");
+        }
+        nextCard();
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => nextCard());
+
+      document.getElementById("btn-back-to-practice").addEventListener("click", () => switchTab("practice"));
+
+      document.getElementById("unit-notes-textarea").addEventListener("input", (e) => {
+        const lvl = getCurrentLevel();
+        state.notesByLevel[lvl.id] = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("btn-reset-all").addEventListener("click", () => {
+        document.getElementById("confirm-modal").classList.remove("hidden");
+      });
+      document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+        document.getElementById("confirm-modal").classList.add("hidden");
+      });
+      document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY_PART2);
+        state = JSON.parse(JSON.stringify(defaultState));
+        resetExam();
+        document.getElementById("confirm-modal").classList.add("hidden");
+        renderAll();
+        showToast("Progrés de la Part 2 reiniciat!", "🔄");
+      });
+
+      setInterval(() => {
+        studySeconds++;
+        const mins = String(Math.floor(studySeconds / 60)).padStart(2, "0");
+        const secs = String(studySeconds % 60).padStart(2, "0");
+        const timerEl = document.getElementById("study-timer");
+        if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
